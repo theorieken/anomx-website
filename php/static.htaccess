@@ -3,7 +3,7 @@ Options -Indexes -MultiViews
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|txt)$">
+  <FilesMatch "\.(html|txt|json)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
   Header set X-Content-Type-Options "nosniff"
