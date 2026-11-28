@@ -72,7 +72,7 @@ const themeScript = `
   })();
 `;
 
-const description = "Anomx is the AI layer for autonomous systems. Background agents connect anomaly detection, forecasting, and operational context to investigate change and support action.";
+const description = "AI agents for autonomous research facilities. Anomx connects large-scale data acquisition and management with high-dimensional time-series anomaly detection and traceable scientific workflows.";
 
 export const metadata: Metadata = {
   applicationName: "Anomx",
@@ -82,10 +82,10 @@ export const metadata: Metadata = {
   creator: "Anomx",
   publisher: "Anomx",
   description,
-  title: { default: "Anomx | Intelligence for Autonomous Systems", template: "%s | Anomx" },
+  title: { default: "Anomx | AI Agents for Autonomous Research Facilities", template: "%s | Anomx" },
   icons: { icon: [{ url: "/favicon-32.png", sizes: "32x32", type: "image/png" }] },
   openGraph: {
-    title: "Anomx | Intelligence for Autonomous Systems",
+    title: "Anomx | AI Agents for Autonomous Research Facilities",
     description,
     url: "/",
     siteName: "Anomx",
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     alternateLocale: "de_DE",
     images: [{ url: "/media/time-series-intelligence.png", width: 1200, height: 630, alt: "Anomx — time-series signals revealing a deviation" }]
   },
-  twitter: { card: "summary_large_image", title: "Anomx | Intelligence for Autonomous Systems", description, images: ["/media/time-series-intelligence.png"] },
+  twitter: { card: "summary_large_image", title: "Anomx | AI Agents for Autonomous Research Facilities", description, images: ["/media/time-series-intelligence.png"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
 };
 

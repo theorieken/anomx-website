@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     canonical: "/platform"
   },
   description:
-    "Background AI agents connect data, models, machines, and infrastructure. Investigate anomalies and enable autonomous workflows with defined permissions and budgets.",
+    "A platform for autonomous research: large-scale data acquisition and management, high-dimensional anomaly detection, and AI agents with defined permissions, budgets, and traceable results.",
   title: "Platform"
 };
 

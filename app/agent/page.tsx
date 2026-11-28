@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     canonical: "/agent"
   },
   description:
-    "One AI agent across the platform, scheduled background workflows, and the terminal. Explore modes, tools, permissions, and persistent system context.",
+    "AI agents for science across the platform, background workflows, and terminal. Investigate research questions with defined permissions, connected tools, and traceable results.",
   title: "Agent"
 };
 

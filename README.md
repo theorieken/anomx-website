@@ -1,7 +1,9 @@
 # Anomx website
 
 The public Anomx website, built with Next.js 16 and React 19. The home and platform
-pages focus on background agents and system intelligence. System explains
+pages focus on AI agents for autonomous research facilities, large-scale data
+acquisition and management, and anomaly detection in high-dimensional time series.
+System explains
 the architecture, and Cases presents the DESY alpha work alongside an invitation to collaborate.
 Documentation at `/documentation/` has three sections: the existing CLI Agent guide,
 the generated Python Package reference, and System guides (coming soon).

@@ -42,9 +42,9 @@ export function Experience({ children, className = "" }: { children: ReactNode; 
 export function FinalInvitation() {
     const de = useLanguage() === "de";
     return <section className="invitation content-width"><Reveal>
-        <p className="kicker">{de ? "DIE NÄCHSTE ÄRA" : "THE NEXT ERA"}</p>
-        <h2>{de ? "Geben Sie Ihrem System" : "Give your system"}<br /><span className="gradient-text">{de ? "einen neuen Sinn." : "a new sense."}</span></h2>
-        <p>{de ? "Entwickeln Sie mit uns die Zukunft autonomer Systeme." : "Build the future of autonomous systems with us."}</p>
+        <p className="kicker">{de ? "DIE NÄCHSTE GENERATION DER FORSCHUNG" : "THE NEXT GENERATION OF RESEARCH"}</p>
+        <h2>{de ? "Geben Sie Ihrer Forschung" : "Give your research"}<br /><span className="gradient-text">{de ? "neue Möglichkeiten." : "new possibilities."}</span></h2>
+        <p>{de ? "Entwickeln Sie mit uns vertrauenswürdige KI-Agenten für autonome Forschungsanlagen." : "Build trustworthy AI agents for autonomous research facilities with us."}</p>
         <Link className="pill pill-primary" href="/early-access">{de ? "Early Access anfragen" : "Request early access"}<Arrow /></Link>
     </Reveal></section>;
 }

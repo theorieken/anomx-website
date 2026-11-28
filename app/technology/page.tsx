@@ -3,7 +3,7 @@ import { TechnologyPage } from "@/components/technology-page";
 
 export const metadata: Metadata = {
     title: "System",
-    description: "Explore the Anomx architecture: connectors, distributed acquisition and compute, agent runtimes, orchestration, and traceable data storage.",
+    description: "Explore the architecture for autonomous research: distributed data acquisition, data management, scientific compute, agent runtimes, and traceable results.",
     alternates: { canonical: "/technology/" }
 };
 export default function Page() { return <TechnologyPage />; }

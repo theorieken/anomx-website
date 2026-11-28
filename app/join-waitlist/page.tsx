@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     canonical: "/early-access"
   },
   description:
-    "Request early access to Anomx Platform and the Anomx CLI agent for complex operational systems.",
+    "Request early access to Anomx for autonomous research agents, large-scale data management, and anomaly detection in high-dimensional time series.",
   title: "Early Access"
 };
 
