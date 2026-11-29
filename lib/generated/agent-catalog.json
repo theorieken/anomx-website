@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "2.3.43",
-  "sourceDigest": "b864d1ae7309a2481cec82bb04d3916659fcc3aa60ff853301f640be0c0ac5cb",
+  "version": "2.3.45",
+  "sourceDigest": "68987b8c89f31bff295f8a265dfbc09cf7e1822ccef88fae115249cfa75f3d03",
   "providers": [
     {
       "key": "desy",
@@ -24,8 +24,20 @@
       "requiresApiKey": true,
       "models": [
         {
-          "id": "alias-kimi-k3-1m",
-          "label": "Kimi K3 1M"
+          "id": "alias-kimi-k31-pro",
+          "label": "Kimi K3.1 Pro"
+        },
+        {
+          "id": "alias-mimo-v2.6-pro",
+          "label": "MiMo V2.6 Pro"
+        },
+        {
+          "id": "alias-mimo-v2.6-flash",
+          "label": "MiMo V2.6 Flash"
+        },
+        {
+          "id": "alias-mistral-large",
+          "label": "Mistral 4 Large"
         },
         {
           "id": "alias-glm-5.3-flash",
@@ -59,6 +71,10 @@
       "requiresApiKey": true,
       "models": [
         {
+          "id": "claude-fable-5-2",
+          "label": "Fable 5.2"
+        },
+        {
           "id": "claude-opus-5-5",
           "label": "Opus 5.5"
         },
@@ -78,16 +94,20 @@
       "requiresApiKey": true,
       "models": [
         {
-          "id": "gpt-6.1-sol",
-          "label": "6.1 Sol"
+          "id": "gpt-6.2-sol",
+          "label": "6.2 Sol"
+        },
+        {
+          "id": "gpt-6.2-astra",
+          "label": "6.2 Astra"
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "label": "6.1 Terra"
         },
         {
           "id": "gpt-6-luna",
           "label": "6 Luna"
-        },
-        {
-          "id": "gpt-6-astra",
-          "label": "6 Astra"
         }
       ]
     },
@@ -116,12 +136,12 @@
       "requiresApiKey": true,
       "models": [
         {
-          "id": "kimi-k3",
-          "label": "Kimi K3"
+          "id": "kimi-k3.1-pro",
+          "label": "Kimi K3.1 Pro"
         },
         {
-          "id": "kimi-k2.7-code",
-          "label": "Kimi K2.7 Code"
+          "id": "kimi-k3.1-pro-highspeed",
+          "label": "Kimi K3.1 Pro Highspeed"
         }
       ]
     }
