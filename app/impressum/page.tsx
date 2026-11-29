@@ -19,7 +19,11 @@ export default function ImpressumPage() {
             <br />
             Anomx
             <br />
-            Anschrift: wird ergänzt.
+            {legalContact.street}
+            <br />
+            {legalContact.city}
+            <br />
+            {legalContact.country}
           </p>
 
           <h2>Kontakt</h2>
