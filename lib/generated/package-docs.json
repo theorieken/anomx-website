@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "2.3.46",
+  "version": "2.3.48",
   "python": ">=3.11",
   "repository": "https://github.com/theorieken/anomx",
-  "revision": "03c3e8c7a79f857f0c7072e52c184fe4e3d8bc4d",
-  "sourceDigest": "8b0ca79dfa2e2b2585311da52c995a6af57066f15df2b9b79b90aaec57a09a41",
+  "revision": "11585cf702d1b9d1038f76fd5f3d074a0ea077b8",
+  "sourceDigest": "25d31e2a2b819c0ed69e0609dcd33e4e61eb90090196295adf1b7a6fbe9b25f6",
   "extras": {
     "mcp": [
       "mcp>=1.28,<2"
