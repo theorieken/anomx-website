@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "2.3.48",
+  "version": "2.3.49",
   "python": ">=3.11",
   "repository": "https://github.com/theorieken/anomx",
-  "revision": "11585cf702d1b9d1038f76fd5f3d074a0ea077b8",
-  "sourceDigest": "25d31e2a2b819c0ed69e0609dcd33e4e61eb90090196295adf1b7a6fbe9b25f6",
+  "revision": "e89b0bdd2bbb69dea2c066ea9fbff0405b2b6827",
+  "sourceDigest": "6df3778591602270ae4350ed993183e4ce7fcb7836917bddb2ee84b7de0dbb52",
   "extras": {
     "mcp": [
       "mcp>=1.28,<2"
@@ -333,6 +333,12 @@
           "summary": "Parent-child relationships between entities."
         },
         {
+          "name": "HysteresisDetector",
+          "target": "anomx.detection.detectors.hysteresis.HysteresisDetector",
+          "href": "/documentation/package/detection/detectors/hysteresis/#HysteresisDetector",
+          "summary": "Enter at or above the high threshold and clear at or below the low threshold."
+        },
+        {
           "name": "IQRDetector",
           "target": "anomx.detection.detectors.timeseries.IQRDetector",
           "href": "/documentation/package/detection/detectors/timeseries/#IQRDetector",
@@ -465,6 +471,12 @@
           "summary": "Repeat the fitted per-component mean for every forecast step."
         },
         {
+          "name": "NaiveMedian",
+          "target": "anomx.models.forecasting.native.NaiveMedian",
+          "href": "/documentation/package/models/forecasting/native/#NaiveMedian",
+          "summary": "Repeat the fitted component-wise median as a robust constant forecast."
+        },
+        {
           "name": "NaiveSeasonal",
           "target": "anomx.models.forecasting.native.NaiveSeasonal",
           "href": "/documentation/package/models/forecasting/native/#NaiveSeasonal",
@@ -553,6 +565,12 @@
           "target": "anomx.detection.detectors.quantile.QuantileThresholdDetector",
           "href": "/documentation/package/detection/detectors/quantile/#QuantileThresholdDetector",
           "summary": "Flag the top quantile of a score column as anomalous."
+        },
+        {
+          "name": "RangeViolationScorer",
+          "target": "anomx.detection.scorers.range_violation.RangeViolationScorer",
+          "href": "/documentation/package/detection/scorers/range_violation/#RangeViolationScorer",
+          "summary": "Distance outside a closed reference range, in the signal's original units."
         },
         {
           "name": "ReconstructionScorer",
@@ -781,6 +799,12 @@
           "target": "anomx.execution.runs.log",
           "href": "/documentation/package/execution/runs/#log",
           "summary": "Write values to the active run (see :meth:`Run.log`)."
+        },
+        {
+          "name": "log_file",
+          "target": "anomx.execution.runs.log_file",
+          "href": "/documentation/package/execution/runs/#log_file",
+          "summary": "Store an image or another file and log its descriptor on the active run."
         },
         {
           "name": "option_context",
@@ -19578,6 +19602,12 @@
           "summary": "Wrap a scoring callable or estimator with explicit anomaly direction."
         },
         {
+          "name": "HysteresisDetector",
+          "target": "anomx.detection.detectors.hysteresis.HysteresisDetector",
+          "href": "/documentation/package/detection/detectors/hysteresis/#HysteresisDetector",
+          "summary": "Enter at or above the high threshold and clear at or below the low threshold."
+        },
+        {
           "name": "IQRDetector",
           "target": "anomx.detection.detectors.timeseries.IQRDetector",
           "href": "/documentation/package/detection/detectors/timeseries/#IQRDetector",
@@ -19642,6 +19672,12 @@
           "target": "anomx.detection.detectors.quantile.QuantileThresholdDetector",
           "href": "/documentation/package/detection/detectors/quantile/#QuantileThresholdDetector",
           "summary": "Flag the top quantile of a score column as anomalous."
+        },
+        {
+          "name": "RangeViolationScorer",
+          "target": "anomx.detection.scorers.range_violation.RangeViolationScorer",
+          "href": "/documentation/package/detection/scorers/range_violation/#RangeViolationScorer",
+          "summary": "Distance outside a closed reference range, in the signal's original units."
         },
         {
           "name": "ReconstructionScorer",
@@ -21905,6 +21941,12 @@
           "summary": "Wrap a detector callable or estimator and normalize binary labels."
         },
         {
+          "name": "HysteresisDetector",
+          "target": "anomx.detection.detectors.hysteresis.HysteresisDetector",
+          "href": "/documentation/package/detection/detectors/hysteresis/#HysteresisDetector",
+          "summary": "Enter at or above the high threshold and clear at or below the low threshold."
+        },
+        {
           "name": "IQRDetector",
           "target": "anomx.detection.detectors.timeseries.IQRDetector",
           "href": "/documentation/package/detection/detectors/timeseries/#IQRDetector",
@@ -21935,6 +21977,248 @@
           "summary": "Flag scores strictly below or above explicit component-wise bounds."
         }
       ]
+    },
+    {
+      "name": "anomx.detection.detectors.hysteresis",
+      "slug": [
+        "detection",
+        "detectors",
+        "hysteresis"
+      ],
+      "href": "/documentation/package/detection/detectors/hysteresis/",
+      "docstring": "Two-threshold decisions for ordered samples and live signals.",
+      "source": {
+        "path": "src/anomx/detection/detectors/hysteresis.py",
+        "line": 1
+      },
+      "symbols": [
+        {
+          "name": "HysteresisDetector",
+          "kind": "class",
+          "docstring": "Enter at or above the high threshold and clear at or below the low threshold.\n\nUse one instance per signal. Repeated calls to update or detect continue\nfrom the previous observation. Reset before processing an independent series.",
+          "signature": "HysteresisDetector(config: Mapping[str, Any] | None = None)",
+          "source": {
+            "path": "src/anomx/detection/detectors/hysteresis.py",
+            "line": 15
+          },
+          "parameters": [
+            {
+              "name": "config",
+              "annotation": "Mapping[str, Any] | None",
+              "default": "None",
+              "kind": "positional"
+            }
+          ],
+          "returns": "",
+          "members": [
+            {
+              "name": "component_key",
+              "kind": "attribute",
+              "signature": "component_key = 'hysteresis'",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/detectors/hysteresis.py",
+                "line": 22
+              },
+              "async": false
+            },
+            {
+              "name": "component_name",
+              "kind": "attribute",
+              "signature": "component_name = 'Hysteresis Detector'",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/detectors/hysteresis.py",
+                "line": 23
+              },
+              "async": false
+            },
+            {
+              "name": "component_default_config",
+              "kind": "attribute",
+              "signature": "component_default_config = {'source_column': 'zscore', 'high': 3.0, 'low': 2.0}",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/detectors/hysteresis.py",
+                "line": 24
+              },
+              "async": false
+            },
+            {
+              "name": "component_config_schema",
+              "kind": "attribute",
+              "signature": "component_config_schema = {'source_column': {'type': 'string'}, 'high': {'type': 'number'}, 'low': {'type': 'number'}}",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/detectors/hysteresis.py",
+                "line": 25
+              },
+              "async": false
+            },
+            {
+              "name": "reset",
+              "kind": "method",
+              "signature": "reset() -> None",
+              "parameters": [],
+              "returns": "None",
+              "docstring": "Clear state between independent streams.",
+              "source": {
+                "path": "src/anomx/detection/detectors/hysteresis.py",
+                "line": 41
+              },
+              "async": false
+            },
+            {
+              "name": "update",
+              "kind": "method",
+              "signature": "update(value: float) -> bool",
+              "parameters": [
+                {
+                  "name": "value",
+                  "annotation": "float",
+                  "default": "",
+                  "kind": "positional"
+                }
+              ],
+              "returns": "bool",
+              "docstring": "Consume one finite observation and return its current alarm state.",
+              "source": {
+                "path": "src/anomx/detection/detectors/hysteresis.py",
+                "line": 45
+              },
+              "async": false
+            },
+            {
+              "name": "detect",
+              "kind": "method",
+              "signature": "detect(predictions: object) -> pd.DataFrame",
+              "parameters": [
+                {
+                  "name": "predictions",
+                  "annotation": "object",
+                  "default": "",
+                  "kind": "positional"
+                }
+              ],
+              "returns": "pd.DataFrame",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/detectors/hysteresis.py",
+                "line": 52
+              },
+              "async": false
+            }
+          ],
+          "bases": [
+            {
+              "name": "StaticThresholdDetector",
+              "href": "/documentation/package/detection/base/detectors/#StaticThresholdDetector"
+            }
+          ],
+          "inherited": [
+            {
+              "name": "is_component_abstract",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.is_component_abstract"
+            },
+            {
+              "name": "get_component_type",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_type"
+            },
+            {
+              "name": "get_component_key",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_key"
+            },
+            {
+              "name": "get_component_name",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_name"
+            },
+            {
+              "name": "get_component_docs",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_docs"
+            },
+            {
+              "name": "get_component_description",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_description"
+            },
+            {
+              "name": "get_component_icon",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_icon"
+            },
+            {
+              "name": "get_component_image_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_image_path"
+            },
+            {
+              "name": "get_component_status",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_status"
+            },
+            {
+              "name": "get_component_default_config",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_default_config"
+            },
+            {
+              "name": "get_component_config_schema",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_config_schema"
+            },
+            {
+              "name": "get_component_code_version",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_code_version"
+            },
+            {
+              "name": "get_component_source_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_source_path"
+            },
+            {
+              "name": "get_component_import_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_import_path"
+            },
+            {
+              "name": "get_component_capabilities",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_capabilities"
+            },
+            {
+              "name": "get_component_signature",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_signature"
+            },
+            {
+              "name": "get_component_parameters",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_parameters"
+            },
+            {
+              "name": "get_config",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_config"
+            }
+          ],
+          "constructorDocstring": ""
+        }
+      ],
+      "aliases": []
     },
     {
       "name": "anomx.detection.detectors.quantile",
@@ -24204,6 +24488,12 @@
           "summary": "Adapt a PyOD-compatible estimator's fit/decision_function to windows."
         },
         {
+          "name": "RangeViolationScorer",
+          "target": "anomx.detection.scorers.range_violation.RangeViolationScorer",
+          "href": "/documentation/package/detection/scorers/range_violation/#RangeViolationScorer",
+          "summary": "Distance outside a closed reference range, in the signal's original units."
+        },
+        {
           "name": "Scorer",
           "target": "anomx.detection.base.scorers.Scorer",
           "href": "/documentation/package/detection/base/scorers/#Scorer",
@@ -24339,6 +24629,235 @@
             {
               "name": "ResidualScorer",
               "href": "/documentation/package/detection/base/scorers/#ResidualScorer"
+            }
+          ],
+          "inherited": [
+            {
+              "name": "is_component_abstract",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.is_component_abstract"
+            },
+            {
+              "name": "get_component_type",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_type"
+            },
+            {
+              "name": "get_component_key",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_key"
+            },
+            {
+              "name": "get_component_name",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_name"
+            },
+            {
+              "name": "get_component_docs",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_docs"
+            },
+            {
+              "name": "get_component_description",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_description"
+            },
+            {
+              "name": "get_component_icon",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_icon"
+            },
+            {
+              "name": "get_component_image_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_image_path"
+            },
+            {
+              "name": "get_component_status",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_status"
+            },
+            {
+              "name": "get_component_default_config",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_default_config"
+            },
+            {
+              "name": "get_component_config_schema",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_config_schema"
+            },
+            {
+              "name": "get_component_code_version",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_code_version"
+            },
+            {
+              "name": "get_component_source_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_source_path"
+            },
+            {
+              "name": "get_component_import_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_import_path"
+            },
+            {
+              "name": "get_component_capabilities",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_capabilities"
+            },
+            {
+              "name": "get_component_signature",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_signature"
+            },
+            {
+              "name": "get_component_parameters",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_parameters"
+            },
+            {
+              "name": "get_config",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_config"
+            }
+          ],
+          "constructorDocstring": ""
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "anomx.detection.scorers.range_violation",
+      "slug": [
+        "detection",
+        "scorers",
+        "range_violation"
+      ],
+      "href": "/documentation/package/detection/scorers/range_violation/",
+      "docstring": "Magnitude of deviation beyond an operating envelope.",
+      "source": {
+        "path": "src/anomx/detection/scorers/range_violation.py",
+        "line": 1
+      },
+      "symbols": [
+        {
+          "name": "RangeViolationScorer",
+          "kind": "class",
+          "docstring": "Distance outside a closed reference range, in the signal's original units.",
+          "signature": "RangeViolationScorer(config: Mapping[str, Any] | None = None)",
+          "source": {
+            "path": "src/anomx/detection/scorers/range_violation.py",
+            "line": 15
+          },
+          "parameters": [
+            {
+              "name": "config",
+              "annotation": "Mapping[str, Any] | None",
+              "default": "None",
+              "kind": "positional"
+            }
+          ],
+          "returns": "",
+          "members": [
+            {
+              "name": "component_key",
+              "kind": "attribute",
+              "signature": "component_key = 'range_violation'",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/scorers/range_violation.py",
+                "line": 18
+              },
+              "async": false
+            },
+            {
+              "name": "component_name",
+              "kind": "attribute",
+              "signature": "component_name = 'Range Violation Scorer'",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/scorers/range_violation.py",
+                "line": 19
+              },
+              "async": false
+            },
+            {
+              "name": "component_default_config",
+              "kind": "attribute",
+              "signature": "component_default_config = {'source_column': 'model_score', 'lower': 0.0, 'upper': 1.0}",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/scorers/range_violation.py",
+                "line": 20
+              },
+              "async": false
+            },
+            {
+              "name": "component_config_schema",
+              "kind": "attribute",
+              "signature": "component_config_schema = {'source_column': {'type': 'string'}, 'lower': {'type': 'number'}, 'upper': {'type': 'number'}}",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/scorers/range_violation.py",
+                "line": 21
+              },
+              "async": false
+            },
+            {
+              "name": "score_value",
+              "kind": "method",
+              "signature": "score_value(value: float) -> float",
+              "parameters": [
+                {
+                  "name": "value",
+                  "annotation": "float",
+                  "default": "",
+                  "kind": "positional"
+                }
+              ],
+              "returns": "float",
+              "docstring": "Score a single finite observation without retaining it.",
+              "source": {
+                "path": "src/anomx/detection/scorers/range_violation.py",
+                "line": 36
+              },
+              "async": false
+            },
+            {
+              "name": "score",
+              "kind": "method",
+              "signature": "score(data: object) -> pd.DataFrame",
+              "parameters": [
+                {
+                  "name": "data",
+                  "annotation": "object",
+                  "default": "",
+                  "kind": "positional"
+                }
+              ],
+              "returns": "pd.DataFrame",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/detection/scorers/range_violation.py",
+                "line": 42
+              },
+              "async": false
+            }
+          ],
+          "bases": [
+            {
+              "name": "DirectDataScorer",
+              "href": "/documentation/package/detection/base/scorers/#DirectDataScorer"
             }
           ],
           "inherited": [
@@ -27141,6 +27660,12 @@
           "summary": "Adapt an existing worker transport or application-specific event sink."
         },
         {
+          "name": "EmailMessage",
+          "target": "anomx.execution.work.signals.EmailMessage",
+          "href": "/documentation/package/execution/work/signals/#EmailMessage",
+          "summary": "Plain-text email sent by a host on behalf of the job owner."
+        },
+        {
           "name": "FRAME_KEYS",
           "target": "anomx.execution.context.FRAME_KEYS",
           "href": "/documentation/package/execution/context/#FRAME_KEYS",
@@ -27261,6 +27786,12 @@
           "summary": "Persist events synchronously; raise on failure so callers can retry."
         },
         {
+          "name": "SignalSample",
+          "target": "anomx.execution.work.signals.SignalSample",
+          "href": "/documentation/package/execution/work/signals/#SignalSample",
+          "summary": "One channel observation with its source timestamp."
+        },
+        {
           "name": "WorkContext",
           "target": "anomx.execution.work.WorkContext",
           "href": "/documentation/package/execution/work/#WorkContext",
@@ -27313,6 +27844,12 @@
           "target": "anomx.execution.runs.log",
           "href": "/documentation/package/execution/runs/#log",
           "summary": "Write values to the active run (see :meth:`Run.log`)."
+        },
+        {
+          "name": "log_file",
+          "target": "anomx.execution.runs.log_file",
+          "href": "/documentation/package/execution/runs/#log_file",
+          "summary": "Store an image or another file and log its descriptor on the active run."
         },
         {
           "name": "normalize_context",
@@ -27410,10 +27947,10 @@
           "name": "CallbackBackend",
           "kind": "class",
           "docstring": "Adapt an existing worker transport or application-specific event sink.",
-          "signature": "CallbackBackend(callback: Callable[[dict[str, Any]], Any])",
+          "signature": "CallbackBackend(callback: Callable[[dict[str, Any]], Any], *, store_file: Callable[[str, Path, str, bytes, str], object] | None = None)",
           "source": {
             "path": "src/anomx/execution/backends/local.py",
-            "line": 28
+            "line": 36
           },
           "parameters": [
             {
@@ -27421,6 +27958,12 @@
               "annotation": "Callable[[dict[str, Any]], Any]",
               "default": "",
               "kind": "positional"
+            },
+            {
+              "name": "store_file",
+              "annotation": "Callable[[str, Path, str, bytes, str], object] | None",
+              "default": "None",
+              "kind": "keyword-only"
             }
           ],
           "returns": "",
@@ -27441,7 +27984,7 @@
               "docstring": "",
               "source": {
                 "path": "src/anomx/execution/backends/local.py",
-                "line": 34
+                "line": 48
               },
               "async": false
             }
@@ -27470,6 +28013,50 @@
           "returns": "",
           "members": [
             {
+              "name": "store_file",
+              "kind": "method",
+              "signature": "store_file(run_id: str, path: Path, name: str, content: bytes, digest: str) -> dict[str, Any]",
+              "parameters": [
+                {
+                  "name": "run_id",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "path",
+                  "annotation": "Path",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "name",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "content",
+                  "annotation": "bytes",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "digest",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                }
+              ],
+              "returns": "dict[str, Any]",
+              "docstring": "Store offline artifacts beside the JSONL history.",
+              "source": {
+                "path": "src/anomx/execution/backends/local.py",
+                "line": 19
+              },
+              "async": false
+            },
+            {
               "name": "write",
               "kind": "method",
               "signature": "write(event: Mapping[str, Any]) -> None",
@@ -27485,7 +28072,7 @@
               "docstring": "",
               "source": {
                 "path": "src/anomx/execution/backends/local.py",
-                "line": 19
+                "line": 27
               },
               "async": false
             }
@@ -27771,7 +28358,7 @@
           "signature": "resolve_implementation(name: str, kind: ComponentKind) -> ComponentClass",
           "source": {
             "path": "src/anomx/execution/catalog.py",
-            "line": 50
+            "line": 52
           },
           "parameters": [
             {
@@ -27830,10 +28417,10 @@
           "name": "DETECTOR_IMPLEMENTATIONS",
           "kind": "attribute",
           "docstring": "",
-          "signature": "DETECTOR_IMPLEMENTATIONS: dict[str, type[BaseDetector]] = {'threshold': ThresholdDetector}",
+          "signature": "DETECTOR_IMPLEMENTATIONS: dict[str, type[BaseDetector]] = {'threshold': ThresholdDetector, 'hysteresis': HysteresisDetector}",
           "source": {
             "path": "src/anomx/execution/catalog.py",
-            "line": 36
+            "line": 37
           },
           "parameters": [],
           "returns": "",
@@ -27849,7 +28436,7 @@
           "signature": "IMPLEMENTATION_CATALOGS: dict[ComponentKind, dict[str, ComponentClass]] = {'connector': CONNECTOR_IMPLEMENTATIONS, 'model': MODEL_IMPLEMENTATIONS, 'scorer': SCORER_IMPLEMENTATIONS, 'detector': DETECTOR_IMPLEMENTATIONS}",
           "source": {
             "path": "src/anomx/execution/catalog.py",
-            "line": 40
+            "line": 42
           },
           "parameters": [],
           "returns": "",
@@ -27878,7 +28465,7 @@
           "name": "SCORER_IMPLEMENTATIONS",
           "kind": "attribute",
           "docstring": "",
-          "signature": "SCORER_IMPLEMENTATIONS: dict[str, type[BaseScorer]] = {'zscore': ZScoreScorer}",
+          "signature": "SCORER_IMPLEMENTATIONS: dict[str, type[BaseScorer]] = {'zscore': ZScoreScorer, 'range_violation': RangeViolationScorer}",
           "source": {
             "path": "src/anomx/execution/catalog.py",
             "line": 32
@@ -30169,7 +30756,7 @@
           "signature": "Run(*, project: str, name: str = '', config: Mapping[str, Any] | None = None, id: str | None = None, backend: RunBackend | None = None, directory: str | Path = '.anomx/runs', managed: bool = False)",
           "source": {
             "path": "src/anomx/execution/runs.py",
-            "line": 24
+            "line": 25
           },
           "parameters": [
             {
@@ -30226,7 +30813,7 @@
               "docstring": "Retry the outstanding event, retaining its ID if delivery fails.",
               "source": {
                 "path": "src/anomx/execution/runs.py",
-                "line": 82
+                "line": 83
               },
               "async": false
             },
@@ -30239,7 +30826,7 @@
               "docstring": "Create this run once, retrying an unacknowledged start if necessary.",
               "source": {
                 "path": "src/anomx/execution/runs.py",
-                "line": 100
+                "line": 101
               },
               "async": false
             },
@@ -30277,7 +30864,45 @@
               "docstring": "Log JSON values at a monotonic step; numeric values become metrics.\n\nEach committed call advances one step. ``commit=False`` combines values\nat the current step; pass an explicit step consistently while building\nit. Non-finite numbers, empty keys, and decreasing steps are rejected.",
               "source": {
                 "path": "src/anomx/execution/runs.py",
-                "line": 108
+                "line": 109
+              },
+              "async": false
+            },
+            {
+              "name": "log_file",
+              "kind": "method",
+              "signature": "log_file(name: str, path: str | Path, *, step: int | None = None, commit: bool = True) -> None",
+              "parameters": [
+                {
+                  "name": "name",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "path",
+                  "annotation": "str | Path",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "step",
+                  "annotation": "int | None",
+                  "default": "None",
+                  "kind": "keyword-only"
+                },
+                {
+                  "name": "commit",
+                  "annotation": "bool",
+                  "default": "True",
+                  "kind": "keyword-only"
+                }
+              ],
+              "returns": "None",
+              "docstring": "Store file bytes once and log their descriptor at a step, including images.",
+              "source": {
+                "path": "src/anomx/execution/runs.py",
+                "line": 152
               },
               "async": false
             },
@@ -30303,7 +30928,7 @@
               "docstring": "Flush pending values and finish a standalone run exactly once.",
               "source": {
                 "path": "src/anomx/execution/runs.py",
-                "line": 151
+                "line": 178
               },
               "async": false
             }
@@ -30319,7 +30944,7 @@
           "signature": "current_run() -> Run | None",
           "source": {
             "path": "src/anomx/execution/runs.py",
-            "line": 191
+            "line": 218
           },
           "parameters": [],
           "returns": "Run | None",
@@ -30336,7 +30961,7 @@
           "signature": "finish(*, status: str = 'succeeded', error: str = '') -> None",
           "source": {
             "path": "src/anomx/execution/runs.py",
-            "line": 248
+            "line": 283
           },
           "parameters": [
             {
@@ -30366,7 +30991,7 @@
           "signature": "init(*, project: str | None = None, name: str = '', config: Mapping[str, Any] | None = None, id: str | None = None, backend: RunBackend | None = None, directory: str | Path = '.anomx/runs') -> Run",
           "source": {
             "path": "src/anomx/execution/runs.py",
-            "line": 206
+            "line": 233
           },
           "parameters": [
             {
@@ -30420,7 +31045,7 @@
           "signature": "log(name: str | Mapping[str, Any], value: Any = None, *, step: int | None = None, commit: bool = True) -> None",
           "source": {
             "path": "src/anomx/execution/runs.py",
-            "line": 234
+            "line": 261
           },
           "parameters": [
             {
@@ -30456,13 +31081,55 @@
           "async": false
         },
         {
+          "name": "log_file",
+          "kind": "function",
+          "docstring": "Store an image or another file and log its descriptor on the active run.",
+          "signature": "log_file(name: str, path: str | Path, *, step: int | None = None, commit: bool = True) -> None",
+          "source": {
+            "path": "src/anomx/execution/runs.py",
+            "line": 275
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "annotation": "str",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "path",
+              "annotation": "str | Path",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "step",
+              "annotation": "int | None",
+              "default": "None",
+              "kind": "keyword-only"
+            },
+            {
+              "name": "commit",
+              "annotation": "bool",
+              "default": "True",
+              "kind": "keyword-only"
+            }
+          ],
+          "returns": "None",
+          "members": [],
+          "bases": [],
+          "inherited": [],
+          "constructorDocstring": "",
+          "async": false
+        },
+        {
           "name": "use_run",
           "kind": "function",
           "docstring": "Temporarily bind an existing run without changing its lifecycle.",
           "signature": "use_run(run: Run) -> Iterator[Run]",
           "source": {
             "path": "src/anomx/execution/runs.py",
-            "line": 197
+            "line": 224
           },
           "parameters": [
             {
@@ -30502,7 +31169,7 @@
           "signature": "WorkAborted",
           "source": {
             "path": "src/anomx/execution/work/__init__.py",
-            "line": 29
+            "line": 31
           },
           "parameters": [],
           "returns": "",
@@ -30519,11 +31186,11 @@
         {
           "name": "WorkContext",
           "kind": "class",
-          "docstring": "Host-injected logging, findings, metrics, datasets, and compute services.\n\nCallback keys are ``log``, ``notify``, ``detection``, ``metric``,\n``artifact``, ``publish_model``, ``model_artifact``, and ``compute``. Dataset callbacks\nare ``describe_dataset``, ``describe_dataset_selection``, and ``read_dataset``;\n``dataset_cache_namespace`` optionally enables caching scoped to the host and user.\nCallbacks receive keyword\narguments matching the public methods. They execute synchronously; ``compute`` may\nreturn a submission reference rather than the computation's final result.\nLocal events reserve ``kind`` and ``timestamp`` for dispatch metadata;\n``payload`` preserves all original callback arguments.",
+          "docstring": "Host-injected logging, findings, metrics, datasets, and compute services.\n\nA host can supply live signal subscriptions, acquisition control, event and object\ncreation, email delivery, and channel publication. Other callbacks are\n``log``, ``notify``, ``detection``, ``metric``,\n``artifact``, ``publish_model``, ``model_artifact``, and ``compute``. Dataset callbacks\nare ``describe_dataset``, ``describe_dataset_selection``, and ``read_dataset``;\n``dataset_cache_namespace`` optionally enables caching scoped to the host and user.\nCallbacks receive keyword\narguments matching the public methods. They execute synchronously; ``compute`` may\nreturn a submission reference rather than the computation's final result.\nLocal events reserve ``kind`` and ``timestamp`` for dispatch metadata;\n``payload`` preserves all original callback arguments.",
           "signature": "WorkContext(callbacks: Mapping[str, Callable[..., object]] | None = None, data_loader: Callable[..., object] | None = None, *, inputs: Mapping[str, Any] | None = None, job_id: str | None = None, run_id: str | None = None, artifact_directory: str | Path | None = None)",
           "source": {
             "path": "src/anomx/execution/work/__init__.py",
-            "line": 33
+            "line": 35
           },
           "parameters": [
             {
@@ -30574,7 +31241,7 @@
               "docstring": "Bind this context to the current thread/async context temporarily.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 68
+                "line": 72
               },
               "async": false
             },
@@ -30606,7 +31273,7 @@
               "docstring": "Append an inspectable job log entry.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 98
+                "line": 102
               },
               "async": false
             },
@@ -30626,7 +31293,7 @@
               "docstring": "Cancel this run and stop executing immediately.\n\nThe host records the reason and cancels allocated compute. Other runs\nand future scheduled invocations are unaffected. Standalone contexts\nrecord an abort event and raise WorkAborted. This deliberately inherits\nBaseException so routine ``except Exception`` handlers do not swallow it.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 104
+                "line": 108
               },
               "async": false
             },
@@ -30639,7 +31306,7 @@
               "docstring": "Ask the host to check cancellation and the run deadline.\n\nCall between batches in long loops. Standalone execution has no host\ndeadline. Hosted workers also enforce cancellation independently.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 117
+                "line": 121
               },
               "async": false
             },
@@ -30671,7 +31338,237 @@
               "docstring": "Request a notification from the host.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 127
+                "line": 131
+              },
+              "async": false
+            },
+            {
+              "name": "listen",
+              "kind": "method",
+              "signature": "listen(channel: str, *, interval: float | None = None, duration: float | None = None) -> Iterator[SignalSample]",
+              "parameters": [
+                {
+                  "name": "channel",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "interval",
+                  "annotation": "float | None",
+                  "default": "None",
+                  "kind": "keyword-only"
+                },
+                {
+                  "name": "duration",
+                  "annotation": "float | None",
+                  "default": "None",
+                  "kind": "keyword-only"
+                }
+              ],
+              "returns": "Iterator[SignalSample]",
+              "docstring": "Yield live observations without recording, or sample latest values at an interval.\n\nThe live subscription uses the host's bounded viewer stream. Slow consumers\ncan miss updates. Use recorded history for complete retrospective processing.",
+              "source": {
+                "path": "src/anomx/execution/work/__init__.py",
+                "line": 143
+              },
+              "async": false
+            },
+            {
+              "name": "set_acquisition",
+              "kind": "method",
+              "signature": "set_acquisition(section: str, enabled: bool, *, channel: str | None = None) -> object",
+              "parameters": [
+                {
+                  "name": "section",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "enabled",
+                  "annotation": "bool",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "channel",
+                  "annotation": "str | None",
+                  "default": "None",
+                  "kind": "keyword-only"
+                }
+              ],
+              "returns": "object",
+              "docstring": "Enable or pause a DAQ section or one of its channel bindings in this job.",
+              "source": {
+                "path": "src/anomx/execution/work/__init__.py",
+                "line": 193
+              },
+              "async": false
+            },
+            {
+              "name": "publish_channel",
+              "kind": "method",
+              "signature": "publish_channel(key: str, value: float | list[float], *, timestamp: str | None = None, unit: str = '') -> str",
+              "parameters": [
+                {
+                  "name": "key",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "value",
+                  "annotation": "float | list[float]",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "timestamp",
+                  "annotation": "str | None",
+                  "default": "None",
+                  "kind": "keyword-only"
+                },
+                {
+                  "name": "unit",
+                  "annotation": "str",
+                  "default": "''",
+                  "kind": "keyword-only"
+                }
+              ],
+              "returns": "str",
+              "docstring": "Publish a scalar or waveform to this job's named organization channel.",
+              "source": {
+                "path": "src/anomx/execution/work/__init__.py",
+                "line": 197
+              },
+              "async": false
+            },
+            {
+              "name": "send_email",
+              "kind": "method",
+              "signature": "send_email(message: EmailMessage, *, delivery_key: str) -> object",
+              "parameters": [
+                {
+                  "name": "message",
+                  "annotation": "EmailMessage",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "delivery_key",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "keyword-only"
+                }
+              ],
+              "returns": "object",
+              "docstring": "Send one email per job and delivery key. Reuse the key for retries.",
+              "source": {
+                "path": "src/anomx/execution/work/__init__.py",
+                "line": 206
+              },
+              "async": false
+            },
+            {
+              "name": "create_object",
+              "kind": "method",
+              "signature": "create_object(kind: str, name: str, *, key: str, description: str = '') -> str",
+              "parameters": [
+                {
+                  "name": "kind",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "name",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "key",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "keyword-only"
+                },
+                {
+                  "name": "description",
+                  "annotation": "str",
+                  "default": "''",
+                  "kind": "keyword-only"
+                }
+              ],
+              "returns": "str",
+              "docstring": "Create a document page or folder once per job and key.",
+              "source": {
+                "path": "src/anomx/execution/work/__init__.py",
+                "line": 216
+              },
+              "async": false
+            },
+            {
+              "name": "create_event",
+              "kind": "method",
+              "signature": "create_event(title: str, *, key: str, **evidence: object) -> str",
+              "parameters": [
+                {
+                  "name": "title",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "key",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "keyword-only"
+                },
+                {
+                  "name": "**evidence",
+                  "annotation": "object",
+                  "default": "",
+                  "kind": "variadic"
+                }
+              ],
+              "returns": "str",
+              "docstring": "Create a job-produced event once for a logical key and return its reference.",
+              "source": {
+                "path": "src/anomx/execution/work/__init__.py",
+                "line": 222
+              },
+              "async": false
+            },
+            {
+              "name": "update_event",
+              "kind": "method",
+              "signature": "update_event(reference: str, *, ended_at: str | None = None, message: str | None = None) -> object",
+              "parameters": [
+                {
+                  "name": "reference",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "ended_at",
+                  "annotation": "str | None",
+                  "default": "None",
+                  "kind": "keyword-only"
+                },
+                {
+                  "name": "message",
+                  "annotation": "str | None",
+                  "default": "None",
+                  "kind": "keyword-only"
+                }
+              ],
+              "returns": "object",
+              "docstring": "Update the end time or description of an event produced by this job.",
+              "source": {
+                "path": "src/anomx/execution/work/__init__.py",
+                "line": 226
               },
               "async": false
             },
@@ -30703,7 +31600,7 @@
               "docstring": "Create a finding with a score, explanation and source evidence.\n\nThe host persists and links the finding to this execution. Metadata can\ninclude ``message``, ``kind``, dataset/model references and observations.\n``sources`` accepts a JSON list of website, text or object evidence;\nthe host owns validation, access checks and provenance attribution.\nThe existing ``detection`` callback keeps older hosts compatible.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 133
+                "line": 234
               },
               "async": false
             },
@@ -30735,7 +31632,7 @@
               "docstring": "Compatibility alias for :meth:`finding`.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 153
+                "line": 254
               },
               "async": false
             },
@@ -30767,7 +31664,7 @@
               "docstring": "Record a named finite KPI, optionally at a training step.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 157
+                "line": 258
               },
               "async": false
             },
@@ -30805,7 +31702,7 @@
               "docstring": "Publish a local ONNX file through the host's durable model storage.\n\nThe host owns authorization, storage, versioning, and registry sync.\nThis call returns only after the host has accepted the artifact.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 165
+                "line": 266
               },
               "async": false
             },
@@ -30837,7 +31734,7 @@
               "docstring": "Save a regular output file of at most 64 MiB with a SHA-256 checksum.\n\nHosted work must create the file inside its execution directory. The\nhost persists it under the run's owner and returns its file reference.\nA standalone context keeps a copy under ``artifact_directory`` (default\n``.anomx/artifacts`` in the directory where the context was created).\nNames are portable basenames; metadata must be finite JSON, at most\n64 KiB. Repeated hosted uploads of the same name and bytes are idempotent.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 193
+                "line": 294
               },
               "async": false
             },
@@ -30869,7 +31766,7 @@
               "docstring": "Submit a compute block to the work item's selected compute target.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 233
+                "line": 334
               },
               "async": false
             },
@@ -30889,7 +31786,7 @@
               "docstring": "Execute a portable graph with this context's host and data services.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 250
+                "line": 351
               },
               "async": false
             },
@@ -30909,7 +31806,7 @@
               "docstring": "Load a stored ONNX model through the host's scoped artifact access.\n\nTraining code and storage credentials never enter the inference session.\nThe host returns the self-contained graph and its SHA-256 checksum.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 286
+                "line": 387
               },
               "async": false
             },
@@ -30947,7 +31844,7 @@
               "docstring": "Load channel references through the legacy Darts-compatible channel API.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 307
+                "line": 408
               },
               "async": false
             }
@@ -30963,7 +31860,7 @@
           "signature": "get_work_context() -> WorkContext",
           "source": {
             "path": "src/anomx/execution/work/__init__.py",
-            "line": 329
+            "line": 430
           },
           "parameters": [],
           "returns": "WorkContext",
@@ -30975,6 +31872,18 @@
         }
       ],
       "aliases": [
+        {
+          "name": "EmailMessage",
+          "target": "anomx.execution.work.signals.EmailMessage",
+          "href": "/documentation/package/execution/work/signals/#EmailMessage",
+          "summary": "Plain-text email sent by a host on behalf of the job owner."
+        },
+        {
+          "name": "SignalSample",
+          "target": "anomx.execution.work.signals.SignalSample",
+          "href": "/documentation/package/execution/work/signals/#SignalSample",
+          "summary": "One channel observation with its source timestamp."
+        },
         {
           "name": "WorkGraph",
           "target": "anomx.execution.work.graph.WorkGraph",
@@ -31605,6 +32514,173 @@
               "source": {
                 "path": "src/anomx/execution/work/graph.py",
                 "line": 26
+              },
+              "async": false
+            }
+          ],
+          "bases": [],
+          "inherited": [],
+          "constructorDocstring": ""
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "anomx.execution.work.signals",
+      "slug": [
+        "execution",
+        "work",
+        "signals"
+      ],
+      "href": "/documentation/package/execution/work/signals/",
+      "docstring": "Portable signal observations and job-authored email messages.",
+      "source": {
+        "path": "src/anomx/execution/work/signals.py",
+        "line": 1
+      },
+      "symbols": [
+        {
+          "name": "EmailMessage",
+          "kind": "class",
+          "docstring": "Plain-text email sent by a host on behalf of the job owner.",
+          "signature": "EmailMessage(recipient: str, subject: str, body: str)",
+          "source": {
+            "path": "src/anomx/execution/work/signals.py",
+            "line": 18
+          },
+          "parameters": [
+            {
+              "name": "recipient",
+              "annotation": "str",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "subject",
+              "annotation": "str",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "body",
+              "annotation": "str",
+              "default": "",
+              "kind": "positional"
+            }
+          ],
+          "returns": "",
+          "members": [
+            {
+              "name": "recipient",
+              "kind": "attribute",
+              "signature": "recipient: str",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/execution/work/signals.py",
+                "line": 21
+              },
+              "async": false
+            },
+            {
+              "name": "subject",
+              "kind": "attribute",
+              "signature": "subject: str",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/execution/work/signals.py",
+                "line": 22
+              },
+              "async": false
+            },
+            {
+              "name": "body",
+              "kind": "attribute",
+              "signature": "body: str",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/execution/work/signals.py",
+                "line": 23
+              },
+              "async": false
+            }
+          ],
+          "bases": [],
+          "inherited": [],
+          "constructorDocstring": ""
+        },
+        {
+          "name": "SignalSample",
+          "kind": "class",
+          "docstring": "One channel observation with its source timestamp.",
+          "signature": "SignalSample(channel: str, timestamp: str, value: object)",
+          "source": {
+            "path": "src/anomx/execution/work/signals.py",
+            "line": 9
+          },
+          "parameters": [
+            {
+              "name": "channel",
+              "annotation": "str",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "timestamp",
+              "annotation": "str",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "value",
+              "annotation": "object",
+              "default": "",
+              "kind": "positional"
+            }
+          ],
+          "returns": "",
+          "members": [
+            {
+              "name": "channel",
+              "kind": "attribute",
+              "signature": "channel: str",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/execution/work/signals.py",
+                "line": 12
+              },
+              "async": false
+            },
+            {
+              "name": "timestamp",
+              "kind": "attribute",
+              "signature": "timestamp: str",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/execution/work/signals.py",
+                "line": 13
+              },
+              "async": false
+            },
+            {
+              "name": "value",
+              "kind": "attribute",
+              "signature": "value: object",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/execution/work/signals.py",
+                "line": 14
               },
               "async": false
             }
@@ -32513,8 +33589,79 @@
           "target": "anomx.integrations.platform.client.PlatformTimeoutError",
           "href": "/documentation/package/integrations/platform/client/#PlatformTimeoutError",
           "summary": "The request exceeded the configured socket timeout."
+        },
+        {
+          "name": "publish_channel",
+          "target": "anomx.integrations.platform.channels.publish_channel",
+          "href": "/documentation/package/integrations/platform/channels/#publish_channel",
+          "summary": "Publish a scalar or waveform under the authenticated account and return its channel."
         }
       ]
+    },
+    {
+      "name": "anomx.integrations.platform.channels",
+      "slug": [
+        "integrations",
+        "platform",
+        "channels"
+      ],
+      "href": "/documentation/package/integrations/platform/channels/",
+      "docstring": "Publish time series from a standalone Python integration.",
+      "source": {
+        "path": "src/anomx/integrations/platform/channels.py",
+        "line": 1
+      },
+      "symbols": [
+        {
+          "name": "publish_channel",
+          "kind": "function",
+          "docstring": "Publish a scalar or waveform under the authenticated account and return its channel.\n\nThe account needs DAQ Management permission. Supply the same timestamp to retry\nthe same historical sample. The first sample establishes shape and unit.",
+          "signature": "publish_channel(key: str, value: float | list[float], *, timestamp: str | None = None, unit: str = '', client: PlatformClient | None = None) -> str",
+          "source": {
+            "path": "src/anomx/integrations/platform/channels.py",
+            "line": 10
+          },
+          "parameters": [
+            {
+              "name": "key",
+              "annotation": "str",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "value",
+              "annotation": "float | list[float]",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "timestamp",
+              "annotation": "str | None",
+              "default": "None",
+              "kind": "keyword-only"
+            },
+            {
+              "name": "unit",
+              "annotation": "str",
+              "default": "''",
+              "kind": "keyword-only"
+            },
+            {
+              "name": "client",
+              "annotation": "PlatformClient | None",
+              "default": "None",
+              "kind": "keyword-only"
+            }
+          ],
+          "returns": "str",
+          "members": [],
+          "bases": [],
+          "inherited": [],
+          "constructorDocstring": "",
+          "async": false
+        }
+      ],
+      "aliases": []
     },
     {
       "name": "anomx.integrations.platform.client",
@@ -33183,7 +34330,7 @@
           "signature": "PlatformBackend(client: PlatformClient | None = None)",
           "source": {
             "path": "src/anomx/integrations/platform/tracking.py",
-            "line": 12
+            "line": 14
           },
           "parameters": [
             {
@@ -33195,6 +34342,50 @@
           ],
           "returns": "",
           "members": [
+            {
+              "name": "store_file",
+              "kind": "method",
+              "signature": "store_file(run_id: str, path: Path, name: str, content: bytes, digest: str) -> object",
+              "parameters": [
+                {
+                  "name": "run_id",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "path",
+                  "annotation": "Path",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "name",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "content",
+                  "annotation": "bytes",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "digest",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                }
+              ],
+              "returns": "object",
+              "docstring": "Upload bytes under this standalone run's owner and project.",
+              "source": {
+                "path": "src/anomx/integrations/platform/tracking.py",
+                "line": 29
+              },
+              "async": false
+            },
             {
               "name": "write",
               "kind": "method",
@@ -33211,7 +34402,7 @@
               "docstring": "",
               "source": {
                 "path": "src/anomx/integrations/platform/tracking.py",
-                "line": 27
+                "line": 43
               },
               "async": false
             }
@@ -33243,7 +34434,7 @@
           "signature": "commit(directory: str | Path, message: str, *, client: PlatformClient | None = None) -> dict[str, Any]",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 153
+            "line": 170
           },
           "parameters": [
             {
@@ -33279,7 +34470,7 @@
           "signature": "component_id(reference: str) -> str",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 25
+            "line": 26
           },
           "parameters": [
             {
@@ -33303,7 +34494,7 @@
           "signature": "main() -> None",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 206
+            "line": 223
           },
           "parameters": [],
           "returns": "None",
@@ -33320,7 +34511,7 @@
           "signature": "mount(reference: str, directory: str | Path, *, client: PlatformClient | None = None) -> dict[str, Any]",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 69
+            "line": 70
           },
           "parameters": [
             {
@@ -33356,7 +34547,7 @@
           "signature": "read_checkout(directory: str | Path) -> tuple[Path, dict[str, Any], dict[str, str]]",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 103
+            "line": 120
           },
           "parameters": [
             {
@@ -33380,7 +34571,7 @@
           "signature": "save(directory: str | Path, *, client: PlatformClient | None = None) -> dict[str, Any]",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 135
+            "line": 152
           },
           "parameters": [
             {
@@ -33410,7 +34601,7 @@
           "signature": "validate_files(files: dict[str, str]) -> None",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 32
+            "line": 33
           },
           "parameters": [
             {
@@ -33434,7 +34625,7 @@
           "signature": "workspace_path(client: PlatformClient, identifier: str, *, job: bool = False) -> str",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 62
+            "line": 63
           },
           "parameters": [
             {
@@ -33470,7 +34661,7 @@
           "signature": "MANIFEST = '.anomx-workspace.json'",
           "source": {
             "path": "src/anomx/integrations/workspaces.py",
-            "line": 22
+            "line": 23
           },
           "parameters": [],
           "returns": "",
@@ -37786,6 +38977,12 @@
           "summary": "Repeat the fitted per-component mean for every forecast step."
         },
         {
+          "name": "NaiveMedian",
+          "target": "anomx.models.forecasting.native.NaiveMedian",
+          "href": "/documentation/package/models/forecasting/native/#NaiveMedian",
+          "summary": "Repeat the fitted component-wise median as a robust constant forecast."
+        },
+        {
           "name": "NaiveSeasonal",
           "target": "anomx.models.forecasting.native.NaiveSeasonal",
           "href": "/documentation/package/models/forecasting/native/#NaiveSeasonal",
@@ -38668,6 +39865,12 @@
           "target": "anomx.models.forecasting.native.NaiveMean",
           "href": "/documentation/package/models/forecasting/native/#NaiveMean",
           "summary": "Repeat the fitted per-component mean for every forecast step."
+        },
+        {
+          "name": "NaiveMedian",
+          "target": "anomx.models.forecasting.native.NaiveMedian",
+          "href": "/documentation/package/models/forecasting/native/#NaiveMedian",
+          "summary": "Repeat the fitted component-wise median as a robust constant forecast."
         },
         {
           "name": "NaiveSeasonal",
@@ -39783,7 +40986,7 @@
           "signature": "LinearRegressionModel(lags: int | list[int] = 12, *, ridge: float = 0.0, fit_intercept: bool = True)",
           "source": {
             "path": "src/anomx/models/forecasting/native.py",
-            "line": 267
+            "line": 279
           },
           "parameters": [
             {
@@ -39816,7 +41019,7 @@
               "docstring": "",
               "source": {
                 "path": "src/anomx/models/forecasting/native.py",
-                "line": 277
+                "line": 289
               },
               "async": false
             }
@@ -39978,7 +41181,7 @@
           "signature": "NaiveDrift()",
           "source": {
             "path": "src/anomx/models/forecasting/native.py",
-            "line": 252
+            "line": 264
           },
           "parameters": [],
           "returns": "",
@@ -39992,7 +41195,7 @@
               "docstring": "",
               "source": {
                 "path": "src/anomx/models/forecasting/native.py",
-                "line": 255
+                "line": 267
               },
               "async": false
             },
@@ -40005,7 +41208,7 @@
               "docstring": "",
               "source": {
                 "path": "src/anomx/models/forecasting/native.py",
-                "line": 256
+                "line": 268
               },
               "async": false
             },
@@ -40018,7 +41221,7 @@
               "docstring": "",
               "source": {
                 "path": "src/anomx/models/forecasting/native.py",
-                "line": 257
+                "line": 269
               },
               "async": false
             }
@@ -40350,28 +41553,21 @@
           "constructorDocstring": ""
         },
         {
-          "name": "NaiveSeasonal",
+          "name": "NaiveMedian",
           "kind": "class",
-          "docstring": "Repeat the last ``K`` observations; ``K=1`` is persistence.",
-          "signature": "NaiveSeasonal(K: int = 1)",
+          "docstring": "Repeat the fitted component-wise median as a robust constant forecast.",
+          "signature": "NaiveMedian()",
           "source": {
             "path": "src/anomx/models/forecasting/native.py",
             "line": 234
           },
-          "parameters": [
-            {
-              "name": "K",
-              "annotation": "int",
-              "default": "1",
-              "kind": "positional"
-            }
-          ],
+          "parameters": [],
           "returns": "",
           "members": [
             {
               "name": "component_key",
               "kind": "attribute",
-              "signature": "component_key = 'naive_seasonal'",
+              "signature": "component_key = 'naive_median'",
               "parameters": [],
               "returns": "",
               "docstring": "",
@@ -40533,13 +41729,196 @@
           "constructorDocstring": ""
         },
         {
+          "name": "NaiveSeasonal",
+          "kind": "class",
+          "docstring": "Repeat the last ``K`` observations; ``K=1`` is persistence.",
+          "signature": "NaiveSeasonal(K: int = 1)",
+          "source": {
+            "path": "src/anomx/models/forecasting/native.py",
+            "line": 246
+          },
+          "parameters": [
+            {
+              "name": "K",
+              "annotation": "int",
+              "default": "1",
+              "kind": "positional"
+            }
+          ],
+          "returns": "",
+          "members": [
+            {
+              "name": "component_key",
+              "kind": "attribute",
+              "signature": "component_key = 'naive_seasonal'",
+              "parameters": [],
+              "returns": "",
+              "docstring": "",
+              "source": {
+                "path": "src/anomx/models/forecasting/native.py",
+                "line": 249
+              },
+              "async": false
+            }
+          ],
+          "bases": [
+            {
+              "name": "ForecastingModel",
+              "href": "/documentation/package/models/forecasting/native/#ForecastingModel"
+            }
+          ],
+          "inherited": [
+            {
+              "name": "fit",
+              "from": "ForecastingModel",
+              "href": "/documentation/package/models/forecasting/native/#ForecastingModel.fit"
+            },
+            {
+              "name": "predict",
+              "from": "ForecastingModel",
+              "href": "/documentation/package/models/forecasting/native/#ForecastingModel.predict"
+            },
+            {
+              "name": "forecast",
+              "from": "ForecastingModel",
+              "href": "/documentation/package/models/forecasting/native/#ForecastingModel.forecast"
+            },
+            {
+              "name": "historical_forecasts",
+              "from": "ForecastingModel",
+              "href": "/documentation/package/models/forecasting/native/#ForecastingModel.historical_forecasts"
+            },
+            {
+              "name": "backtest",
+              "from": "ForecastingModel",
+              "href": "/documentation/package/models/forecasting/native/#ForecastingModel.backtest"
+            },
+            {
+              "name": "save",
+              "from": "ForecastingModel",
+              "href": "/documentation/package/models/forecasting/native/#ForecastingModel.save"
+            },
+            {
+              "name": "load",
+              "from": "ForecastingModel",
+              "href": "/documentation/package/models/forecasting/native/#ForecastingModel.load"
+            },
+            {
+              "name": "partial_fit",
+              "from": "NormalityModel",
+              "href": "/documentation/package/models/base/normality/#NormalityModel.partial_fit"
+            },
+            {
+              "name": "score_batch",
+              "from": "NormalityModel",
+              "href": "/documentation/package/models/base/normality/#NormalityModel.score_batch"
+            },
+            {
+              "name": "is_component_abstract",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.is_component_abstract"
+            },
+            {
+              "name": "get_component_type",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_type"
+            },
+            {
+              "name": "get_component_key",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_key"
+            },
+            {
+              "name": "get_component_name",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_name"
+            },
+            {
+              "name": "get_component_docs",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_docs"
+            },
+            {
+              "name": "get_component_description",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_description"
+            },
+            {
+              "name": "get_component_icon",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_icon"
+            },
+            {
+              "name": "get_component_image_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_image_path"
+            },
+            {
+              "name": "get_component_status",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_status"
+            },
+            {
+              "name": "get_component_default_config",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_default_config"
+            },
+            {
+              "name": "get_component_config_schema",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_config_schema"
+            },
+            {
+              "name": "get_component_code_version",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_code_version"
+            },
+            {
+              "name": "get_component_source_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_source_path"
+            },
+            {
+              "name": "get_component_import_path",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_import_path"
+            },
+            {
+              "name": "get_component_capabilities",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_capabilities"
+            },
+            {
+              "name": "get_component_signature",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_signature"
+            },
+            {
+              "name": "get_component_parameters",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_component_parameters"
+            },
+            {
+              "name": "get_config",
+              "from": "BaseComponent",
+              "href": "/documentation/package/base/component/#BaseComponent.get_config"
+            },
+            {
+              "name": "get_capability_key",
+              "from": "Capability",
+              "href": "/documentation/package/base/capabilities/#Capability.get_capability_key"
+            }
+          ],
+          "constructorDocstring": ""
+        },
+        {
           "name": "TorchForecastingModel",
           "kind": "class",
           "docstring": "Train any PyTorch module on chronological time-series windows.\n\nThe module receives ``(batch, input_chunk_length, components)`` and must\nreturn ``(batch, output_chunk_length, components)``. If omitted, a small\nlinear module is constructed on first fit. The model uses GenericModel's\ntraining adapter and recursively forecasts in output-sized chunks.",
           "signature": "TorchForecastingModel(input_chunk_length: int = 12, output_chunk_length: int = 1, module: Module | None = None, *, n_epochs: int = 20, batch_size: int = 32, learning_rate: float = 0.001, random_state: int = 42, device: str = 'cpu', loss_fn: Callable[[Tensor, Tensor], Tensor] | None = None, verbose: bool = False)",
           "source": {
             "path": "src/anomx/models/forecasting/native.py",
-            "line": 332
+            "line": 344
           },
           "parameters": [
             {
@@ -40614,7 +41993,7 @@
               "docstring": "",
               "source": {
                 "path": "src/anomx/models/forecasting/native.py",
-                "line": 341
+                "line": 353
               },
               "async": false
             }
