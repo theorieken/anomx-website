@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "2.3.50",
+  "version": "2.3.53",
   "python": ">=3.11",
   "repository": "https://github.com/theorieken/anomx",
-  "revision": "7c819ef38e8862cc779c81de5434b34bb948ce05",
-  "sourceDigest": "e4b16dea07f86ed24c7bab84d09832295652e16ca7c1b3f868e81059b3f32451",
+  "revision": "7bd6397013433abe1e07b5d24202a2674d171774",
+  "sourceDigest": "99204bcb1c21529831e45e77a766e6eff73a139a42b14433fc8dc0b2d66d9d37",
   "extras": {
     "mcp": [
       "mcp>=1.28,<2"
@@ -31186,7 +31186,7 @@
         {
           "name": "WorkContext",
           "kind": "class",
-          "docstring": "Host-injected logging, findings, metrics, datasets, and compute services.\n\nA host can supply live signal subscriptions, acquisition control, event and object\ncreation, email delivery, and channel publication. Other callbacks are\n``log``, ``notify``, ``detection``, ``metric``,\n``artifact``, ``publish_model``, ``model_artifact``, and ``compute``. Dataset callbacks\nare ``describe_dataset``, ``describe_dataset_selection``, and ``read_dataset``;\n``dataset_cache_namespace`` optionally enables caching scoped to the host and user.\nCallbacks receive keyword\narguments matching the public methods. They execute synchronously; ``compute`` may\nreturn a submission reference rather than the computation's final result.\nLocal events reserve ``kind`` and ``timestamp`` for dispatch metadata;\n``payload`` preserves all original callback arguments.",
+          "docstring": "Host-injected logging, findings, metrics, datasets, and compute services.\n\nA host can supply live signal subscriptions, acquisition control, event and object\ncreation, email delivery, and channel publication. Other callbacks are\n``log``, ``notify``, ``detection``, ``metric``,\n``artifact``, ``publish_model``, ``model_artifact``, and ``compute``. Provider inference\nuses ``submit_provider_model``, ``provider_model_status`` and ``provider_model_results``.\nDataset callbacks\nare ``describe_dataset``, ``describe_dataset_selection``, and ``read_dataset``;\n``dataset_cache_namespace`` optionally enables caching scoped to the host and user.\nCallbacks receive keyword\narguments matching the public methods. They execute synchronously; ``compute`` may\nreturn a submission reference rather than the computation's final result.\nLocal events reserve ``kind`` and ``timestamp`` for dispatch metadata;\n``payload`` preserves all original callback arguments.",
           "signature": "WorkContext(callbacks: Mapping[str, Callable[..., object]] | None = None, data_loader: Callable[..., object] | None = None, *, inputs: Mapping[str, Any] | None = None, job_id: str | None = None, run_id: str | None = None, artifact_directory: str | Path | None = None)",
           "source": {
             "path": "src/anomx/execution/work/__init__.py",
@@ -31241,7 +31241,7 @@
               "docstring": "Bind this context to the current thread/async context temporarily.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 72
+                "line": 74
               },
               "async": false
             },
@@ -31273,7 +31273,7 @@
               "docstring": "Append an inspectable job log entry.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 102
+                "line": 107
               },
               "async": false
             },
@@ -31293,7 +31293,7 @@
               "docstring": "Cancel this run and stop executing immediately.\n\nThe host records the reason and cancels allocated compute. Other runs\nand future scheduled invocations are unaffected. Standalone contexts\nrecord an abort event and raise WorkAborted. This deliberately inherits\nBaseException so routine ``except Exception`` handlers do not swallow it.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 108
+                "line": 113
               },
               "async": false
             },
@@ -31306,7 +31306,7 @@
               "docstring": "Ask the host to check cancellation and the run deadline.\n\nCall between batches in long loops. Standalone execution has no host\ndeadline. Hosted workers also enforce cancellation independently.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 121
+                "line": 126
               },
               "async": false
             },
@@ -31338,7 +31338,7 @@
               "docstring": "Request a notification from the host.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 131
+                "line": 136
               },
               "async": false
             },
@@ -31370,7 +31370,7 @@
               "docstring": "Yield live observations without recording, or sample latest values at an interval.\n\nThe live subscription uses the host's bounded viewer stream. Slow consumers\ncan miss updates. Use recorded history for complete retrospective processing.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 143
+                "line": 148
               },
               "async": false
             },
@@ -31402,7 +31402,7 @@
               "docstring": "Enable or pause a DAQ section or one of its channel bindings in this job.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 193
+                "line": 198
               },
               "async": false
             },
@@ -31440,7 +31440,7 @@
               "docstring": "Publish a scalar or waveform to this job's named organization channel.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 197
+                "line": 202
               },
               "async": false
             },
@@ -31466,7 +31466,7 @@
               "docstring": "Send one email per job and delivery key. Reuse the key for retries.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 206
+                "line": 211
               },
               "async": false
             },
@@ -31504,7 +31504,7 @@
               "docstring": "Create a document page or folder once per job and key.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 216
+                "line": 221
               },
               "async": false
             },
@@ -31536,7 +31536,7 @@
               "docstring": "Create a job-produced event once for a logical key and return its reference.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 222
+                "line": 227
               },
               "async": false
             },
@@ -31568,7 +31568,7 @@
               "docstring": "Update the end time or description of an event produced by this job.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 226
+                "line": 231
               },
               "async": false
             },
@@ -31600,7 +31600,7 @@
               "docstring": "Create a finding with a score, explanation and source evidence.\n\nThe host persists and links the finding to this execution. Metadata can\ninclude ``message``, ``kind``, dataset/model references and observations.\n``sources`` accepts a JSON list of website, text or object evidence;\nthe host owns validation, access checks and provenance attribution.\nThe existing ``detection`` callback keeps older hosts compatible.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 234
+                "line": 239
               },
               "async": false
             },
@@ -31632,7 +31632,7 @@
               "docstring": "Compatibility alias for :meth:`finding`.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 254
+                "line": 259
               },
               "async": false
             },
@@ -31664,7 +31664,7 @@
               "docstring": "Record a named finite KPI, optionally at a training step.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 258
+                "line": 263
               },
               "async": false
             },
@@ -31702,7 +31702,7 @@
               "docstring": "Publish a local ONNX file through the host's durable model storage.\n\nThe host owns authorization, storage, versioning, and registry sync.\nThis call returns only after the host has accepted the artifact.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 266
+                "line": 271
               },
               "async": false
             },
@@ -31734,7 +31734,7 @@
               "docstring": "Save a regular output file of at most 64 MiB with a SHA-256 checksum.\n\nHosted work must create the file inside its execution directory. The\nhost persists it under the run's owner and returns its file reference.\nA standalone context keeps a copy under ``artifact_directory`` (default\n``.anomx/artifacts`` in the directory where the context was created).\nNames are portable basenames; metadata must be finite JSON, at most\n64 KiB. Repeated hosted uploads of the same name and bytes are idempotent.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 294
+                "line": 299
               },
               "async": false
             },
@@ -31766,7 +31766,7 @@
               "docstring": "Submit a compute block to the work item's selected compute target.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 334
+                "line": 339
               },
               "async": false
             },
@@ -31786,7 +31786,7 @@
               "docstring": "Execute a portable graph with this context's host and data services.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 351
+                "line": 356
               },
               "async": false
             },
@@ -31806,7 +31806,51 @@
               "docstring": "Load a stored ONNX model through the host's scoped artifact access.\n\nTraining code and storage credentials never enter the inference session.\nThe host returns the self-contained graph and its SHA-256 checksum.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 387
+                "line": 392
+              },
+              "async": false
+            },
+            {
+              "name": "infer_model",
+              "kind": "method",
+              "signature": "infer_model(reference: str, inputs: Mapping[str, Any] | None = None, *, files: Mapping[str, str | Path | Sequence[str | Path]] | None = None, timeout_seconds: float = 3600, poll_seconds: float = 5) -> dict[str, Any]",
+              "parameters": [
+                {
+                  "name": "reference",
+                  "annotation": "str",
+                  "default": "",
+                  "kind": "positional"
+                },
+                {
+                  "name": "inputs",
+                  "annotation": "Mapping[str, Any] | None",
+                  "default": "None",
+                  "kind": "positional"
+                },
+                {
+                  "name": "files",
+                  "annotation": "Mapping[str, str | Path | Sequence[str | Path]] | None",
+                  "default": "None",
+                  "kind": "keyword-only"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "annotation": "float",
+                  "default": "3600",
+                  "kind": "keyword-only"
+                },
+                {
+                  "name": "poll_seconds",
+                  "annotation": "float",
+                  "default": "5",
+                  "kind": "keyword-only"
+                }
+              ],
+              "returns": "dict[str, Any]",
+              "docstring": "Run an imported provider model and retain its outputs through the host.\n\nInputs follow the model's discovered schema. File fields accept local paths\nvia ``files``, or host file references via ``inputs``. Credentials stay in\nthe host. Results contain artifact references and bounded output previews.\nCancellation stops waiting; a remote provider may continue its own job.",
+              "source": {
+                "path": "src/anomx/execution/work/__init__.py",
+                "line": 413
               },
               "async": false
             },
@@ -31844,7 +31888,7 @@
               "docstring": "Load channel references through the legacy Darts-compatible channel API.",
               "source": {
                 "path": "src/anomx/execution/work/__init__.py",
-                "line": 408
+                "line": 436
               },
               "async": false
             }
@@ -31860,7 +31904,7 @@
           "signature": "get_work_context() -> WorkContext",
           "source": {
             "path": "src/anomx/execution/work/__init__.py",
-            "line": 430
+            "line": 458
           },
           "parameters": [],
           "returns": "WorkContext",
@@ -32521,6 +32565,77 @@
           "bases": [],
           "inherited": [],
           "constructorDocstring": ""
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "name": "anomx.execution.work.provider_models",
+      "slug": [
+        "execution",
+        "work",
+        "provider_models"
+      ],
+      "href": "/documentation/package/execution/work/provider_models/",
+      "docstring": "Portable host callbacks for asynchronous model-provider inference.",
+      "source": {
+        "path": "src/anomx/execution/work/provider_models.py",
+        "line": 1
+      },
+      "symbols": [
+        {
+          "name": "infer_model",
+          "kind": "function",
+          "docstring": "Keep polling in the caller so individual host RPC calls stay bounded.",
+          "signature": "infer_model(work: WorkContext, reference: str, inputs: Mapping[str, Any] | None, *, files: Mapping[str, str | Path | Sequence[str | Path]] | None, timeout_seconds: float, poll_seconds: float) -> dict[str, Any]",
+          "source": {
+            "path": "src/anomx/execution/work/provider_models.py",
+            "line": 16
+          },
+          "parameters": [
+            {
+              "name": "work",
+              "annotation": "WorkContext",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "reference",
+              "annotation": "str",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "inputs",
+              "annotation": "Mapping[str, Any] | None",
+              "default": "",
+              "kind": "positional"
+            },
+            {
+              "name": "files",
+              "annotation": "Mapping[str, str | Path | Sequence[str | Path]] | None",
+              "default": "",
+              "kind": "keyword-only"
+            },
+            {
+              "name": "timeout_seconds",
+              "annotation": "float",
+              "default": "",
+              "kind": "keyword-only"
+            },
+            {
+              "name": "poll_seconds",
+              "annotation": "float",
+              "default": "",
+              "kind": "keyword-only"
+            }
+          ],
+          "returns": "dict[str, Any]",
+          "members": [],
+          "bases": [],
+          "inherited": [],
+          "constructorDocstring": "",
+          "async": false
         }
       ],
       "aliases": []
